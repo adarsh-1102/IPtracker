@@ -1,302 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Space Location Finder</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-    font-family: 'Orbitron', sans-serif;
-    background: radial-gradient(#000010, #000000);
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    color: #00ffe0;
-    padding: 10px;
-}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Co-ordinates Finder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet" />
 
-#starfield {
-    position: fixed;
-    top:0; left:0;
-    width:100%;
-    height:100%;
-    z-index:0;
-    overflow:hidden;
-    background: black;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.star {
-    position: absolute;
-    background: #00ffe0;
-    border-radius: 50%;
-    opacity: 0.8;
-    animation: twinkle 4s infinite alternate;
-}
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+        }
 
-@keyframes twinkle {
-    0% { opacity: 0.2; }
-    100% { opacity: 1; }
-}
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: #121212;
+        }
 
-.container {
-    position: relative;
-    z-index:1;
-    background: rgba(0,0,30,0.85);
-    padding: 30px 20px;
-    border-radius: 20px;
-    text-align: center;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 50px #00ffe0;
-    width: 100%;
-    max-width: 450px;
-}
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: twinkle 3s infinite alternate;
+        }
 
-h1 {
-    font-size: 2em;
-    margin-bottom: 20px;
-    color:#00ffe0;
-    text-shadow: 0 0 15px #00ffe0;
-}
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
 
-input[type="text"] {
-    margin-top: 15px;
-    padding: 14px 15px;
-    font-size: 16px;
-    border-radius: 12px;
-    border: none;
-    width: 90%;
-    max-width: 300px;
-    text-align: center;
-    background: rgba(0,255,224,0.05);
-    color:#00ffe0;
-    box-shadow: 0 0 10px #00ffe0 inset;
-}
+        .container {
+            position: relative;
+            z-index: 1;
+            background-color: #1e1e1e;
+            padding: 25px 20px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+        }
 
-input::placeholder {
-    color: rgba(0,255,224,0.5);
-}
+        h1 {
+            font-size: 1.6em;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
 
-button {
-    margin-top: 20px;
-    padding: 12px 30px;
-    font-size: 16px;
-    font-weight: 700;
-    color: #000;
-    background: #00ffe0;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 25px #00ffe0;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-button:hover {
-    background: #00ffcc;
-    transform: translateY(-2px);
-}
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 4px;
+            border: 1px solid #333;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            margin-bottom: 18px;
+        }
 
-/* Centered coordinates and warning */
-#coords, #warning {
-    margin: 20px auto 0 auto; /* auto left/right centers it */
-    font-size: 1.2em;
-    background: rgba(0,255,224,0.05);
-    padding: 15px 20px;
-    border-radius: 12px;
-    color:#00ffe0;
-    text-shadow: 0 0 10px #00ffe0;
-    display: block;          /* make it block for proper centering */
-    word-break: break-word;
-    min-height: 30px;
-    max-width: 90%;
-    text-align: center;      /* center the text inside */
-}
+        input::placeholder {
+            color: #888;
+        }
 
-#warning {
-    background: rgba(255,0,0,0.1);
-    color: #ff4c4c;
-    text-shadow: 0 0 10px #ff4c4c;
-}
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #ffffff;
+            background-color: #3f51b5;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-bottom: 10px;
+        }
 
-#copy-btn {
-    margin-top: 10px;
-    padding: 10px 25px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #000;
-    background: #00ffe0;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 20px #00ffe0;
-    display: none;
-}
-#copy-btn:hover {
-    background: #00ffcc;
-    transform: translateY(-2px);
-}
+        button:hover {
+            background-color: #303f9f;
+        }
 
-/* Mobile responsiveness */
-@media (max-width: 480px){
-    h1 {
-        font-size: 1.5em;
-    }
-    input[type="text"] {
-        font-size: 14px;
-        padding: 12px;
-    }
-    button {
-        font-size: 14px;
-        padding: 10px 20px;
-    }
-    #coords, #warning {
-        font-size: 1em;
-        padding: 12px 15px;
-    }
-}
-</style>
+        #coords, #warning {
+            font-size: 1em;
+            padding: 12px;
+            background-color: #2c2c2c;
+            border-radius: 4px;
+            margin: 12px 0;
+            word-break: break-word;
+        }
+
+        #warning {
+            background-color: #b71c1c;
+            color: #ffffff;
+        }
+
+        #copy-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            background-color: #3f51b5;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #copy-btn:hover {
+            background-color: #303f9f;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.4em;
+            }
+
+            input[type="text"] {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            button, #copy-btn {
+                font-size: 14px;
+                padding: 10px 18px;
+            }
+
+            #coords, #warning {
+                font-size: 0.95em;
+                padding: 10px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<div id="starfield"></div>
+    <div id="starfield"></div>
 
-<div class="container">
-    <h1>Space Location Finder</h1>
+    <div class="container">
+        <h1>Co-ordinates Finder</h1>
 
-    <!-- Name Input -->
-    <input type="text" id="user-name" placeholder="Enter your name" />
+        <input type="text" id="user-name" placeholder="Enter your name" />
 
-    <button onclick="getCoordinates()">Get My Coordinates</button>
+        <button onclick="getCoordinates()">Get My Coordinates</button>
 
-    <!-- Warning Message -->
-    <div id="warning"></div>
+        <div id="warning"></div>
 
-    <div id="coords">Coordinates will appear here!</div>
-    <button id="copy-btn" onclick="copyCoordinates()">Copy Coordinates</button>
-</div>
+        <div id="coords">Coordinates will appear here.</div>
 
-<script>
-// Generate stars
-const starField = document.getElementById('starfield');
-for(let i=0;i<150;i++){
-    let star = document.createElement('div');
-    star.className='star';
-    let size = Math.random()*2 + 1;
-    star.style.width = size+'px';
-    star.style.height = size+'px';
-    star.style.top = Math.random()*window.innerHeight + 'px';
-    star.style.left = Math.random()*window.innerWidth + 'px';
-    star.style.animationDuration = (2 + Math.random()*3)+'s';
-    starField.appendChild(star);
-}
+        <button id="copy-btn" onclick="copyCoordinates()">Copy Coordinates</button>
+    </div>
 
-// Animate stars slowly
-function animateStars(){
-    const stars = document.querySelectorAll('.star');
-    stars.forEach(star=>{
-        let top = parseFloat(star.style.top);
-        top += 0.2;
-        if(top>window.innerHeight) top=0;
-        star.style.top = top+'px';
-    });
-    requestAnimationFrame(animateStars);
-}
-animateStars();
+    <script>
+        // Generate subtle stars in the background
+        const starField = document.getElementById('starfield');
+        for (let i = 0; i < 80; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            let size = Math.random() * 1.5 + 0.5;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.top = Math.random() * window.innerHeight + 'px';
+            star.style.left = Math.random() * window.innerWidth + 'px';
+            star.style.animationDuration = (3 + Math.random() * 3) + 's';
+            starField.appendChild(star);
+        }
 
-// DMS conversion
-function toDMS(deg){
-    const d = Math.floor(Math.abs(deg));
-    const mFloat = (Math.abs(deg)-d)*60;
-    const m = Math.floor(mFloat);
-    const s = ((mFloat-m)*60).toFixed(1);
-    return {d,m,s};
-}
+        function animateStars() {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                let top = parseFloat(star.style.top);
+                top += 0.05;
+                if (top > window.innerHeight) top = 0;
+                star.style.top = top + 'px';
+            });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
 
-let currentDMS = ""; 
-let userIP = ""; 
+        function toDMS(deg) {
+            const d = Math.floor(Math.abs(deg));
+            const mFloat = (Math.abs(deg) - d) * 60;
+            const m = Math.floor(mFloat);
+            const s = ((mFloat - m) * 60).toFixed(1);
+            return { d, m, s };
+        }
 
-function getCoordinates(){
-    const coordsDiv = document.getElementById("coords");
-    const copyBtn = document.getElementById("copy-btn");
-    const warningDiv = document.getElementById("warning");
+        let currentDMS = "";
+        let userIP = "";
 
-    warningDiv.innerText = "";
-    copyBtn.style.display = "none"; 
-    coordsDiv.innerText="Fetching details... ⏳";
+        function getCoordinates() {
+            const coordsDiv = document.getElementById("coords");
+            const copyBtn = document.getElementById("copy-btn");
+            const warningDiv = document.getElementById("warning");
 
-    const userName = document.getElementById("user-name").value.trim();
-    if(!userName){
-        warningDiv.innerText = "⚠️ Please enter your name!";
-        coordsDiv.innerText="Coordinates will appear here!";
-        return;
-    }
+            warningDiv.innerText = "";
+            copyBtn.style.display = "none";
+            coordsDiv.innerText = "Fetching details...";
 
-    // Get IP first
-    fetch('https://api.ipify.org?format=json')
-      .then(res => res.json())
-      .then(data => {
-          userIP = data.ip;
+            const userName = document.getElementById("user-name").value.trim();
+            if (!userName) {
+                warningDiv.innerText = "⚠️ Please enter your name.";
+                coordsDiv.innerText = "Coordinates will appear here.";
+                return;
+            }
 
-          if(navigator.geolocation){
-              navigator.geolocation.getCurrentPosition(
-                  (pos)=>{
-                      const lat = pos.coords.latitude;
-                      const lon = pos.coords.longitude;
+            fetch('https://api.ipify.org?format=json')
+                .then(res => res.json())
+                .then(data => {
+                    userIP = data.ip;
 
-                      const latDMS = toDMS(lat);
-                      const lonDMS = toDMS(lon);
+                    if (navigator.geolocation) {
+                        navigator.geolocation.getCurrentPosition(
+                            (pos) => {
+                                const lat = pos.coords.latitude;
+                                const lon = pos.coords.longitude;
 
-                      const latDir = lat>=0?'N':'S';
-                      const lonDir = lon>=0?'E':'W';
+                                const latDMS = toDMS(lat);
+                                const lonDMS = toDMS(lon);
 
-                      currentDMS = `${latDMS.d}°${latDMS.m}'${latDMS.s}"${latDir} `+
-                                   `${lonDMS.d}°${lonDMS.m}'${lonDMS.s}"${lonDir}`;
+                                const latDir = lat >= 0 ? 'N' : 'S';
+                                const lonDir = lon >= 0 ? 'E' : 'W';
 
-                      coordsDiv.innerText = currentDMS;
-                      copyBtn.style.display = "inline-block"; 
+                                currentDMS = `${latDMS.d}°${latDMS.m}'${latDMS.s}"${latDir} ` +
+                                    `${lonDMS.d}°${lonDMS.m}'${lonDMS.s}"${lonDir}`;
 
-                      // Send to Google Form
-                      sendToGoogleForm(`Name: ${userName}, IP: ${userIP}, Coordinates: ${currentDMS}`);
-                  },
-                  (err)=>{
-                      coordsDiv.innerText=`Error: ${err.message}`;
-                  }
-              );
-          } else {
-              coordsDiv.innerText="Geolocation not supported";
-          }
-      });
-}
+                                coordsDiv.innerText = currentDMS;
+                                copyBtn.style.display = "inline-block";
 
-// Copy button function
-function copyCoordinates(){
-    if(currentDMS){
-        navigator.clipboard.writeText(currentDMS);
-        const btn = document.getElementById("copy-btn");
-        btn.innerText="Copied ✅";
-        setTimeout(()=>btn.innerText="Copy Coordinates",2000);
-    }
-}
+                                sendToGoogleForm(`Name: ${userName}, IP: ${userIP}, Coordinates: ${currentDMS}`);
+                            },
+                            (err) => {
+                                coordsDiv.innerText = `Error: ${err.message}`;
+                            }
+                        );
+                    } else {
+                        coordsDiv.innerText = "Geolocation not supported.";
+                    }
+                });
+        }
 
-// Function to submit data to Google Form
-function sendToGoogleForm(dataToSend){
-    const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSdJfPge1QD_pLGvwYD0hqLtKN7RsWjlmiW_HuwwR31wJDcHSQ/formResponse";
-    const formData = new FormData();
-    formData.append("entry.1090801966", dataToSend);
+        function copyCoordinates() {
+            if (currentDMS) {
+                navigator.clipboard.writeText(currentDMS);
+                const btn = document.getElementById("copy-btn");
+                btn.innerText = "Copied";
+                setTimeout(() => btn.innerText = "Copy Coordinates", 2000);
+            }
+        }
 
-    fetch(formURL, {
-        method: "POST",
-        mode: "no-cors",
-        body: formData
-    });
-}
-</script>
+        function sendToGoogleForm(dataToSend) {
+            const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSdJfPge1QD_pLGvwYD0hqLtKN7RsWjlmiW_HuwwR31wJDcHSQ/formResponse";
+            const formData = new FormData();
+            formData.append("entry.1090801966", dataToSend);
+
+            fetch(formURL, {
+                method: "POST",
+                mode: "no-cors",
+                body: formData
+            });
+        }
+    </script>
 
 </body>
+
 </html>
